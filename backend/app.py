@@ -9,12 +9,12 @@ from models import db, User, WaterLog
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app) 
+# Explicitly allow cross-origin requests from any frontend (like Vercel)
+CORS(app, resources={r"/*": {"origins": "*"}})
 
 # Configuration
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///hydrotrek.sqlite3'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-# Uses the secure key from .env if it exists, otherwise defaults to the dev key
 app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'fallback-dev-key') 
 
 db.init_app(app)
